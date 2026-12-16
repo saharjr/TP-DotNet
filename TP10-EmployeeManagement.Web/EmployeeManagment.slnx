@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="EmployeeManagement.Models/EmployeeManagement.Models.csproj" />
+  <Project Path="EmployeeManagement.Web/EmployeeManagement.Web.csproj" />
+  <Project Path="EmployeesAPI/EmployeeWebAPI.csproj" />
+</Solution>

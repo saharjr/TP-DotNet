@@ -1,0 +1,112 @@
+﻿@page "/EditEmployee/{Id:int}"
+@inherits EditEmployeeBase
+
+<h3 class="mb-4">Edit Employee</h3>
+
+@if (Loading)
+{
+    <div class="spinner-border text-primary"></div>
+    <p>Chargement...</p>
+}
+else
+{
+    @if (Error != null)
+    {
+        <div class="alert alert-danger">
+            @Error
+        </div>
+    }
+
+    @if (Employee == null)
+    {
+        <div class="alert alert-warning">
+            Employee not found.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-primary text-white">
+                Edit Employee
+            </div>
+
+            <div class="card-body">
+
+                <EditForm Model="@Employee"
+                          OnValidSubmit="HandleValidSubmit">
+
+                    <DataAnnotationsValidator />
+                    <ValidationSummary />
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            First Name
+                        </label>
+
+                        <InputText class="form-control"
+                                   @bind-Value="Employee.FirstName" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Last Name
+                        </label>
+
+                        <InputText class="form-control"
+                                   @bind-Value="Employee.LastName" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Email
+                        </label>
+
+                        <InputText class="form-control"
+                                   type="email"
+                                   @bind-Value="Employee.Email" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Department
+                        </label>
+
+                        <InputSelect class="form-select"
+                                     @bind-Value="DepartmentId">
+
+                            <option value="0">
+                                Select a department
+                            </option>
+
+                            @foreach (var dept in Departments)
+                            {
+                                <option value="@dept.DepartmentId">
+                                    @dept.DepartmentName
+                                </option>
+                            }
+
+                        </InputSelect>
+                    </div>
+
+                    <hr />
+
+                    <button type="submit"
+                            class="btn btn-success me-2"
+                            disabled="@Saving">
+
+                        @(Saving ? "Saving..." : "Save")
+
+                    </button>
+
+                    <a href="/EmployeeList"
+                       class="btn btn-secondary">
+                        Back
+                    </a>
+
+                </EditForm>
+
+            </div>
+        </div>
+    }
+}

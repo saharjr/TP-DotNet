@@ -1,0 +1,72 @@
+﻿@page "/EmployeeList"
+@inherits EmployeeListBase
+
+<h3 class="mb-4">Employee List</h3>
+
+@if (Loading)
+{
+    <div class="spinner-border text-primary"></div>
+    <p>Chargement des employés...</p>
+}
+else if (Error != null)
+{
+    <div class="alert alert-danger">
+        @Error
+    </div>
+}
+else if (!Employees.Any())
+{
+    <div class="alert alert-info">
+        Aucun employé trouvé.
+    </div>
+}
+else
+{
+    <div class="row g-3">
+
+        @foreach (var employee in Employees)
+        {
+            <div class="col-md-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-header text-center">
+
+                        <h5>
+                            @employee.FirstName
+                            @employee.LastName
+                        </h5>
+
+                    </div>
+
+                    <img class="card-img-top"
+                         src="@employee.PhotoPath"
+                         style="height:250px; object-fit:contain;"
+                         alt="Employee photo" />
+
+                    <div class="card-footer text-center">
+
+                        <a href="@($"EmployeeDetails/{employee.EmployeeId}")"
+                           class="btn btn-primary m-1">
+                            View
+                        </a>
+
+                        <a href="@($"EditEmployee/{employee.EmployeeId}")"
+                           class="btn btn-warning m-1">
+                            Edit
+                        </a>
+
+                        <a href="@($"DeleteEmployee/{employee.EmployeeId}")"
+                           class="btn btn-danger m-1">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+}

@@ -1,0 +1,103 @@
+﻿@page "/EmployeeDetails/{Id:int}"
+@page "/EmployeeDetails"
+@inherits EmployeeDetailsBase
+
+<h3 class="text-center mb-4">Employee Details</h3>
+
+@if (Loading)
+{
+    <div class="text-center">
+        <div class="spinner-border text-primary"></div>
+        <p>Chargement...</p>
+    </div>
+}
+else if (Error != null)
+{
+    <div class="alert alert-danger">
+        @Error
+    </div>
+}
+else if (Employee == null)
+{
+    <div class="alert alert-warning">
+        Employé introuvable.
+    </div>
+}
+else
+{
+    <div class="row justify-content-center m-3">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white text-center">
+
+                    <h3>
+                        @Employee.FirstName
+                        @Employee.LastName
+                    </h3>
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <img class="img-fluid mb-3"
+                         src="@Employee.PhotoPath"
+                         style="height:250px;object-fit:contain;"
+                         alt="Employee photo" />
+
+                    <hr />
+
+                    <p>
+                        <strong>Employee ID :</strong>
+                        @Employee.EmployeeId
+                    </p>
+
+                    <p>
+                        <strong>Email :</strong>
+                        @Employee.Email
+                    </p>
+
+                    <p>
+                        <strong>Birth Date :</strong>
+                        @Employee.DateOfBirth.ToShortDateString()
+                    </p>
+
+                    <p>
+                        <strong>Gender :</strong>
+                        @Employee.Gender
+                    </p>
+
+                    <p>
+                        <strong>Department :</strong>
+                        @(Employee.Department?.DepartmentName ?? "Non renseigné")
+                    </p>
+
+                </div>
+
+                <div class="card-footer text-center">
+
+                    <a href="/EmployeeList"
+                       class="btn btn-secondary m-1">
+                        Back
+                    </a>
+
+                    <a href="@($"/EditEmployee/{Employee.EmployeeId}")"
+                       class="btn btn-warning m-1">
+                        Edit
+                    </a>
+
+                    <a href="@($"/DeleteEmployee/{Employee.EmployeeId}")"
+                       class="btn btn-danger m-1">
+                        Delete
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+}
